@@ -1,0 +1,13 @@
+services:
+  khatabol:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_WISPR_FLOW_API_KEY: ${VITE_WISPR_FLOW_API_KEY:-}
+    container_name: khatabol-prototype
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_WISPR_FLOW_API_KEY=${VITE_WISPR_FLOW_API_KEY:-}
+    restart: unless-stopped
